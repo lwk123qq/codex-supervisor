@@ -37,7 +37,7 @@ $supervisor 比较这次重构前后的行为，先列出必须保留的行为�
 - 监督者默认使用 `gpt-6.3-astra` 和 `ultra` 推理强度。模型、工具或并发槽位不可用时，主控会说明影响，不会静默换档。
 - 监督者占用一个代理槽位，增加模型调用和上下文开销。监督随当前会话运行，会话中断后无法保证持续观察。
 - 监督者只读，主控按原有授权推进任务。产品决定和必要授权仍由你作出。
-- 减少 90% 本可避免的用户介入是一项挑战目标，实际效果尚未测定。验收仍按项目要求执行。
+- 监督者针对本次任务最难保证的结果，设定一个即使全力以赴也很难完全达到的目标。它用证据判断进展，主动查找例行检查可能遗漏的偏差，推动主控处理。挑战目标不作为验收条件。
 
 ## English
 
@@ -74,4 +74,4 @@ $supervisor Compare behavior before and after this refactor. First list the beha
 - The supervisor defaults to `gpt-6.3-astra` with `ultra` reasoning effort. If the model, tools, or an agent slot are unavailable, the lead agent explains the impact without silently switching to a lower setting.
 - The supervisor occupies one agent slot and adds model calls and context overhead. Supervision runs within the current session and may not continue if the session is interrupted.
 - The supervisor has read-only access. The lead agent works within the original scope of authorization. You retain control over product decisions and required approvals.
-- A 90% reduction in avoidable user interventions is a stretch goal. The actual impact has yet to be measured. Your project's acceptance criteria still apply.
+- For each task, the supervisor sets a goal it is unlikely to meet in full, even with its best effort. It focuses on the outcome that is hardest to guarantee, tracks progress against evidence, and helps the lead agent address issues that routine checks might miss. The project’s acceptance criteria remain in effect regardless of whether the supervisor meets its goal.
