@@ -4,7 +4,21 @@
 
 ## 中文
 
-Codex Supervisor 为当前任务启动一个拥有独立上下文的监督者。它对照你的原始要求检查分工、进度和验证证据，发现目标偏移或遗漏时主动提醒主控。
+你把任务交给 Codex 后，可能还得全程盯进度，提醒主控停下来拆分任务、找回原始要求、让各个代理交叉验证。Codex Supervisor 让独立监督者主动发现这些问题，帮你把精力留给产品决策和最终验收。
+
+### 为什么需要独立监督
+
+你要求两个入口共用一套规则。监督者先按原话独立列出「必须共用规则」，再看主控结论。两组测试都通过，仍可能有两套实现。若主控计划只看测试，监督者就能建议追踪调用链，核实两条路径最终是否调用同一份规则。
+
+深入调查前，监督者判断哪些结果能独立验证、各自要读多少材料。两条调用链都很长时，可建议分开追踪，再交叉核对规则来源。主控决定分工和代理数量。
+
+### 上下文窗口有上限
+
+主控、各个执行者和监督者的上下文窗口（ctx）都有上限。窗口容量取决于[模型与配置](https://learn.chatgpt.com/docs/config-file/config-reference)，触发压缩的阈值单独设定。日志和多线并进可能挤掉早期约束，压缩也可能遗漏细节，主控很难及时察觉。
+
+独立窗口不会扩大主控的容量。监督者无法精确估算剩余 token，按需读取新增证据，定期自检。能否复述原始目标、解释谁负责什么、找回证据？
+
+回查原话和记录后仍无法恢复判断时，监督者请主控启动继任者。继任者在新上下文中核对原始要求、补读交接期间的事件，说明未核实项。[接续协议](skills/supervisor/references/handoff.md)
 
 ### 安装
 
@@ -41,7 +55,21 @@ $supervisor 比较这次重构前后的行为，先列出必须保留的行为�
 
 ## English
 
-Codex Supervisor starts a supervisor with its own context for the current task. It checks assignments, progress, and verification evidence against your original request and alerts the lead agent when work drifts from your goals or leaves something out.
+After handing a task to Codex, you may still find yourself watching every step, reminding the lead agent to pause and split up the work, revisit your original request, and have agents cross-check each other’s findings. Codex Supervisor gives an independent agent the job of spotting these issues early so you can focus on product decisions and final acceptance.
+
+### Why independent oversight matters
+
+Suppose you ask for two entry points to share one set of rules. Before reading the lead agent’s conclusions, the supervisor independently identifies shared rules as a requirement in your original request. Both test suites can pass even with separate implementations. If the lead agent plans to check only the tests, the supervisor can already suggest tracing both call paths to answer one question. Do they ultimately invoke the same set of rules?
+
+Before a deeper investigation, the supervisor considers which outcomes can be verified independently and how much material each requires. For two long call paths, it might suggest tracing them separately and then cross-checking where the rules come from. The lead agent decides how to assign the work and how many agents to use.
+
+### Context windows have limits
+
+The lead agent, each worker, and the supervisor have limited context windows (ctx). Capacity depends on the [model and configuration](https://learn.chatgpt.com/docs/config-file/config-reference). A separate threshold determines when compaction starts. Logs and parallel investigations can crowd out earlier constraints. Compaction can also drop details, and the lead agent may struggle to notice what went missing.
+
+The supervisor’s separate window does not expand the lead agent’s capacity. It cannot reliably estimate its remaining tokens. It reads new evidence as needed and regularly checks whether it can restate the original goal, explain who owns each task, and find the supporting evidence.
+
+If revisiting your request and key records still leaves it uncertain, the supervisor asks the lead agent to start a successor. With a fresh context, the successor checks the original requirements, catches up on events during the handoff, and reports any remaining gaps. [Handoff procedure](skills/supervisor/references/handoff.md)
 
 ### Installation
 
